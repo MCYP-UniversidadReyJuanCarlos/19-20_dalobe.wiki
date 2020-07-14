@@ -1,3 +1,10 @@
+# Introducción y contexto.  
+# Objetivos, planificación y metodología.  
+# Estado del arte.  
+# Desarrollo/Implementación/Arquitectura  
+# Validación y evaluación.
+
+
 ### COPY en lugar de ADD
 
 Although ADD and COPY are functionally similar, generally speaking, COPY is preferred. That’s because it’s more transparent than ADD. COPY only supports the basic copying of local files into the container:
@@ -18,3 +25,9 @@ Care needs to be taken in implementing this control if the application requires 
 
 `RUN mkdir -p /usr/src/things \`
     `&& curl -SL http://example.com/big.tar.xz`
+
+
+# Conclusiones y trabajo futuro.
+# Bibliografía.
+# Anexos
+
