@@ -68,6 +68,24 @@ Care needs to be taken in implementing this control if the application requires 
 
 
 # Conclusiones y trabajo futuro.
+## Implementación de validaciones adicionales
+[..]
+## Integración con github mediante OAuth2
+[..]
+## Despliegue en plataforma cloud
+Despliegue en plataforma cloud con publicación de endpoint para validar Dockerfile a través de su contenido.
+[..]
+
 # Bibliografía.
 # Anexos
+##Covertura de test unitarios, componentes e integración
+Mediante herramienta coverage en pipeline
+##Escaneo de calidad de código
+Mediante herramienta Lint
+##Sonar
+Integración son Sonar
+##Vulnerabilidades
+Análisis de dependencias ocon snyk
+
+
 
