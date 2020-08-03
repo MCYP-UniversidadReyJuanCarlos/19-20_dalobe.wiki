@@ -18,6 +18,7 @@ Implementación mediante un lenguaje de programación sin experiencia previa: Py
 # Planificación y metodología.  
 # Estado del arte.  
 # Desarrollo/Implementación/Arquitectura
+## Arquitectura de desarrollo
 El desarrollo de la aplicación será mediante el lenguaje de programación Python.
 Para la implementación y desarrollo de la aplicación se utilizarán buenas prácticas de desarrollo:
 Desarrollo guiado por TDD
@@ -25,24 +26,18 @@ Gitflow
 Separación de capas (API, servicio e infraestructura)
 Pipeline y control de cambios en rama master
 Aplicación de buenas prácticas de seguridad de aplicaciones (validaciones de datos de entrada, validación de dependencias, …)
+
+## Arquitectura de despliegue
  
 # Validaciones y correciones.
-### Container running with root user
+### Contenedor en ejecución con usuario root
 
 ### Healthcheck
+Se considera una buena práctica de seguridad la inclusión de la instrucción HEALTCHECK en las imagenes con el fin de asegurar que se chequean el estado de los contenedores en ejecución.
+El objetivo de incluir la instrucción HEALTCHECK es la de controlar la disponibilidad de nuestro servicio. Añadiendo esta instrucción en el Dockerfile nos aseguramos que una vez que el contenedor se encuentra en ejecución el demonio de docker chequeará periódicamente el estado de nuestra instancia en ejecución, el demonio de Docker podría terminar contenedores que no estén respondiendo correctamente al mecanismo de healthcheck e instanciar nuevos contenedores. 
+Como ejemplo de una correcta implementación del mecanismo de healtcheck en la aplicación creada para este TFM, hemos creado un endpoint para chequear el estado del aplicación, este mecanismo devolverá OK si la aplicación está correctamente desplegada y en ejecución. Para utilizarlo añadimos en nuestro Dockerfile la siguiente instrucción:
 
-
-
-
-HEALTHCHECK
-Explicit health checks are not added to official images for a number of reasons, some of which include:
-
-many users will have their own idea of what "healthy" means and credentials change over time making generic health checks hard to define
-after upgrading their images, current users will have extra unexpected load on their systems for healthchecks they don't necessarily need/want and may be unaware of
-Kubernetes does not use Docker's heath checks (opting instead for separate liveness and readiness probes)
-sometimes things like databases will take too long to initialize, and a defined health check will often cause the orchestration system to prematurely kill the container (docker-library/mysql#439 for instance)
-The docker-library/healthcheck repository is to serve as an example for creating your own image derived from the prototypes present. They serve to showcase the best practices in creating your own healthcheck for your specific task and needs.
-
+HEALTHCHECK --interval=5m --timeout=3s CMD curl -f http://localhost/sds/health || exit 1
 
 ### COPY en lugar de ADD
 Aunque ADD y COPY son funcionalmente similares, generalmente COPY debe ser utilizado. Las razones son porque es más transparente que ADD y solo soporta el copiado de ficheros locales en el contenedor:
@@ -65,6 +60,10 @@ Care needs to be taken in implementing this control if the application requires 
 
 `RUN mkdir -p /usr/src/things \`
     `&& curl -SL http://example.com/big.tar.xz`
+
+### Ensure update instructions are not use alone in the Dockerfile
+No se deben utilizar instrucciones de actualizaciones del gestor de paquetes del SO tales como 'apt-get uptdate' o 'yum update' aisladas en una sola línea.
+La razón es que añadiendo instrucciones de actualización en una única línea en el Dockerfile  causará que la capa que genera la actualización en la creación de la imagen sea cacheada. Esto implica, que la siguiente vez que se construya una imagen utilizando la misma instrucción se utilizará la capa previamente cacheada, evitando que posibles actualizaciones sean aplicadas.
 
 
 # Conclusiones y trabajo futuro.
