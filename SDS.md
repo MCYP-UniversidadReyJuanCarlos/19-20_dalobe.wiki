@@ -34,6 +34,7 @@ La aplicación se ha diseñado y probado para no ser vulnerable a los ataques m�
 #### XSS
 Al contar la aplicación con un frontal web en el que el usuario puede introducir su Dockerfile, debemos sanitizar y validar correctamente este dato de entrada así como el encoding de la salida que se mostrará en la interfaz de usuario para evitar posibles ataques de CrossSideScripting.
 Teniendo en cuenta que el framework utilizado para generar el frontal web es Jinja2, utilizamos la funcionalidad que nos proporciona este framework para introducir el auto escapado automático de la respuesta. Para ello, configuramos las siguientes opciones en la generación de nuestro template en nuestro servidor:
+
 _env = Environment(_
     _loader=FileSystemLoader(searchpath="project/resource/templates/"),_
     _autoescape=select_autoescape(['html'])_
