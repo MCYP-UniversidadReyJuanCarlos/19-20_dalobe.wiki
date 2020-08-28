@@ -27,6 +27,23 @@ Separación de capas (API, servicio e infraestructura)
 Pipeline y control de cambios en rama master
 Aplicación de buenas prácticas de seguridad de aplicaciones (validaciones de datos de entrada, validación de dependencias, …)
 
+### Implementación de controles de seguridad
+La aplicación se ha diseñado y probado para no ser vulnerable a los ataques más utilizados y listados en OWASP top 10. A continuación enumeramos las medidas implementadas para evitar dichas vulnerabilidades.
+#### Validaciones de datos de entrada
+
+#### XSS
+Al contar la aplicación con un frontal web en el que el usuario puede introducir su Dockerfile, debemos sanitizar y validar correctamente este dato de entrada así como el encoding de la salida que se mostrará en la interfaz de usuario para evitar posibles ataques de CrossSideScripting.
+Teniendo en cuenta que el framework utilizado para generar el frontal web es Jinja2, utilizamos la funcionalidad que nos proporciona este framework para introducir el auto escapado automático de la respuesta. Para ello, configuramos las siguientes opciones en la generación de nuestro template en nuestro servidor:
+_env = Environment(_
+    _loader=FileSystemLoader(searchpath="project/resource/templates/"),_
+    _autoescape=select_autoescape(['html'])_
+_)_
+
+Los templates de jinja2 pueden ser vulnerables a ataques de XSS si el entorno de ejecución tiene la opción de 'autoscape' a 'False'. Con las opciones anteriores explicitamente establecemos dicha opción a True para prevenir este tipo de ataques.
+
+#### Server Side Template Injection
+
+
 ## Arquitectura de despliegue
  
 # Validaciones y correciones.
