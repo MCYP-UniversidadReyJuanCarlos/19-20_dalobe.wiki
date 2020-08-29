@@ -1,7 +1,13 @@
 # Introducción y contexto.
-Diseño y desarrollo de una herramienta capaz de analizar y aplicar buenas prácticas de seguridad sobre contenedores e imágenes Docker.
-Nos basaremos en el análisis de CIS benchmark para diseñar e implementar una herramienta que aplique un subconjunto de las buenas prácticas definidas en el documento. El objetivo de la herramienta será detectar e implementar autocorrecciones automáticas.
-La detección se podrá realizar utilizando un enfoque estático o dinámico.
+
+
+El objetivo del presente trabajo es describir el proceso de diseño y desarrollo de una herramienta capaz de analizar y aplicar buenas prácticas de seguridad sobre contenedores e imágenes Docker. El proyecto se plantea como trabajo de fin de master del 'Master en Ciberseguridad y Privacidad' por la Universidad Rey Juan Carlos.
+ 
+El presente deocumento pretende presentar en detalle el estudio, análisis, arquitectura e implementación de una aplicación realizada desde cero para analizar y aplicar buenas prácticas de seguridad sobre contenedores e imágenes Docker.
+
+Para la realización del trabajo tomaremos como referencia el análisis de CIS Docker Benchmark [[https://www.cisecurity.org/benchmark/docker/](https://www.cisecurity.org/benchmark/docker/)],  para diseñar e implementar una herramienta que aplique un subconjunto de las buenas prácticas definidas en el documento. Como se ha comentado, el objetivo de la herramienta será detectar e implementar un subconjuton de autocorrecciones automáticas definidas en dicho documento.
+
+Para a detección y corrección la herramienta se podrá ejecutar utilizando un enfoque estático o dinámico. A continuación se explican los distintos modelos de ejecución de la herramienta:
 
 Enfoque Dinámico: la herramienta analiza un contenedor en ejecución y tratará evaluar qué medidas se pueden aplicar a dicho contenedor para robustecer la seguridad del contenedor. La salida de este proceso será un reporte con las vulnerabilidades encontradas y un fichero Dockerfile con las correcciones.
 Caso de uso: Un devops se descarga una imagen desde docker hub y ejecutándo en local o un entorno sandbox, se le sugiere un ‘hardening’ de inicio aplicando buenas prácticas de seguridad en Docker.
@@ -135,13 +141,13 @@ La herramienta queda desplegada y accesible en la siguiente url:
 [..]
 
 # Bibliografía.
+https://www.cisecurity.org/benchmark/docker/
+
 # Anexos
 ## Cobertura de test unitarios, componentes e integración
 Mediante herramienta coverage en pipeline
 ## Escaneo de calidad de código
 Mediante herramienta Lint
-## Sonar
-Integración son Sonar
 ## Vulnerabilidades
 Análisis de dependencias con snyk
 
