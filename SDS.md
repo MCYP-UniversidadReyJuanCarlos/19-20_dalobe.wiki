@@ -9,14 +9,14 @@ Para la realización del trabajo se ha tomado como referencia el análisis de CI
 
 Para realizar esta detección y corrección, la herramienta se podrá ejecutar utilizando un enfoque estático o dinámico. A continuación detallamos en qué consiste cada uno de ellos:
 
-Enfoque Dinámico: La herramienta analiza un contenedor en ejecución y tratará evaluar qué medidas se pueden aplicar a dicho contenedor para robustecer la seguridad del contenedor. La salida de este proceso será un reporte con las vulnerabilidades encontradas y un fichero Dockerfile con las correcciones sugeridas.
+* Enfoque Dinámico: La herramienta analiza un contenedor en ejecución y tratará evaluar qué medidas se pueden aplicar a dicho contenedor para robustecer la seguridad del contenedor. La salida de este proceso será un reporte con las vulnerabilidades encontradas y un fichero Dockerfile con las correcciones sugeridas.
 
 Contenedor en ejecución -------> SDS - Análisis dinámico -----------> Reporte + Dockerfile
 
 
 Caso de uso: Un devops se descarga una imagen desde docker hub y ejecutándolo en local o un entorno sandbox, se le sugiere un nuevo Dockerfile de inicio aplicando buenas prácticas de seguridad en Docker. Para ejecutar un enfoque dinámico la herramienta debe descargarse del repositorio y ejecutarse en la misma máquina host donde esté ejecutándose el contenedor Docker a evaluar. Para la ejecución en este modo la aplicación aceptará como dato de entrada el identificador del contenedor a través del API Rest definido en la aplicación.
 
-Enfoque Estático: A partir de un fichero Dockerfile, la herramienta parseará e identificará posibles vulnerabilidades. La salida de este proceso será un reporte con las vulnerabilidades encontradas y un fichero Dockerfile con las correcciones sugeridas.
+* Enfoque Estático: A partir de un fichero Dockerfile, la herramienta parseará e identificará posibles vulnerabilidades. La salida de este proceso será un reporte con las vulnerabilidades encontradas y un fichero Dockerfile con las correcciones sugeridas.
 Para realizar un análisis utilizando el enfoque estático, se puede ejecutar mediante un cliente API REST o utilizando la interfaz de usuario desarrollada. La aplicación junto con la interfaz de usuario puede utilizarse en la siguiente URL: [http://sds-application.herokuapp.com/](http://sds-application.herokuapp.com/)
 
 Dockerfile -------> SDS - Análisis dinámico -----------> Reporte + Dockerfile
