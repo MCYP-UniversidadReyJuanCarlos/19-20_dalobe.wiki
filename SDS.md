@@ -5,40 +5,45 @@ El objetivo del presente trabajo es describir el proceso de diseño y desarrollo
  
 El presente deocumento pretende presentar en detalle el estudio, análisis, arquitectura e implementación de una aplicación realizada desde cero para analizar y aplicar buenas prácticas de seguridad sobre contenedores e imágenes Docker.
 
-Para la realización del trabajo tomaremos como referencia el análisis de CIS Docker Benchmark [[https://www.cisecurity.org/benchmark/docker/](https://www.cisecurity.org/benchmark/docker/)],  para diseñar e implementar una herramienta que aplique un subconjunto de las buenas prácticas definidas en el documento. Como se ha comentado, el objetivo de la herramienta será detectar e implementar un subconjuton de autocorrecciones automáticas definidas en dicho documento.
+Para la realización del trabajo tomaremos como referencia el análisis de CIS Docker Benchmark [[https://www.cisecurity.org/benchmark/docker/](https://www.cisecurity.org/benchmark/docker/)], a partir de dicho documento se implementará la detección y corrección de un subcojunto de de buenas prácticas definidas en dicho documento.
 
 Para a detección y corrección la herramienta se podrá ejecutar utilizando un enfoque estático o dinámico. A continuación se explican los distintos modelos de ejecución de la herramienta:
 
-Enfoque Dinámico: la herramienta analiza un contenedor en ejecución y tratará evaluar qué medidas se pueden aplicar a dicho contenedor para robustecer la seguridad del contenedor. La salida de este proceso será un reporte con las vulnerabilidades encontradas y un fichero Dockerfile con las correcciones.
-Caso de uso: Un devops se descarga una imagen desde docker hub y ejecutándo en local o un entorno sandbox, se le sugiere un ‘hardening’ de inicio aplicando buenas prácticas de seguridad en Docker.
+Enfoque Dinámico: La herramienta analiza un contenedor en ejecución y tratará evaluar qué medidas se pueden aplicar a dicho contenedor para robustecer la seguridad del contenedor. La salida de este proceso será un reporte con las vulnerabilidades encontradas y un fichero Dockerfile con las correcciones.
+Caso de uso: Un devops se descarga una imagen desde docker hub y ejecutándolo en local o un entorno sandbox, se le sugiere un nuevo Dockerfile de inicio aplicando buenas prácticas de seguridad en Docker.
 
 Enfoque Estático: A partir de un fichero Dockerfile, la herramienta parseará e identificará posibles vulnerabilidades. La salida de este proceso será un reporte con las vulnerabilidades encontradas y un fichero Dockerfile con las correcciones.
 Caso de uso: Dentro de los distintos pipelines de la organización, al detectar un repositorio de una aplicación con Dockerfile, se analiza y se sugiere un Dockerfile con las mejoras en materia de seguridad.
 
-Otro de los objetivos de este trabajo es aplicar e implementar la aplicación utilizando los conceptos aprendidos en distintas asignaturas de cara a realizar un desarrollo de software seguro.
 
 # Objetivos
 * Análisis de las herramientas más relevantes de detección de vulnerabilidades sobre Docker
 * Estudio del CIS Benchmark
 * Desarrollo de una aplicación de análisis de seguridad desde cero
 * Implementación mediante un lenguaje de programación sin experiencia previa: Python
+* Aplicar los conceptos aprendidos en las distintas asignaturas estudiadas durante el trancurso del master, principalmente aquellas orientadas a realizar un desarrollo seguro.
 
-El análisis y selección de las buenas prácticas implementadas, dentro de los controles listados por el CIS Benchmark se ha realizado basándonos en los siguientes criterios:
+El análisis y selección de las buenas prácticas se ha realizado basándonos en los siguientes criterios:
 
-- La vulnerabilidad/buena práctica no implementada no es detectable mediante el enfoque estático/dinámico que proporciona la aplicación. Existen buenas prácticas difícilmente detectables, por ejemplo, relacionadas con una incorrecta instalación del demonio de Docker en la máquina host.
-- La complejidad técnica de la buena práctica dificulta la implementación su corrección. Muchas de las medidas y buenas prácticas del CIS Benchmark tiene un transfondo técnico muy importante que dificulta su detección y en la mayoría de caso sus corrección. Como se ha descrito en los objetivos de esta memoria, la aplicación tiene como objetivo no sólo la detección sino sobretodo la corrección o aplicación de buenas prácticas sobre la imagen o contenedor Docker.
-- Buenas prácticas que generalmente no son implementadas (por ejemplo: HEALTHCHECK)
-- Buenas prácticas que generalmente son implementadas incorrectamente (por ejemplo: COPY/ADD)
+- La vulnerabilidad/buena práctica no permite una autocorrección automática en el Dockerfile. Por ejemplo, si existe una parametrización o instalación incorrecta del demonio de Docker.
+- La complejidad técnica de la buena práctica dificulta la implementación su corrección. Muchas de las medidas y buenas prácticas del CIS Benchmark tiene un transfondo técnico muy importante que dificulta su corrección. Como se ha descrito en los objetivos de esta memoria, la aplicación tiene como objetivo la corrección o aplicación de buenas prácticas sobre la imagen o contenedor Docker.
+- Se han priorizado buenas prácticas que generalmente no son implementadas (por ejemplo: HEALTHCHECK)
+- Se han priorizado buenas prácticas que generalmente son implementadas incorrectamente (por ejemplo: COPY/ADD)
 
 # Funcionalidades
 A continuación listaremos y describiremos los distintos controles analizados e implementados en la aplicación.
 Dichas controles o buenas prácticas se han seleccionado basándonos en los criterios anteriormente descritos.
 
 ### Contenedor en ejecución con usuario root
+Se considera una buena práctica ejecutar el contenedor como usuario no root cuando sea posible. Esto puede ser realizado mediante la directiva USER en el Dockerfile o través de la ejecuión de instrucciones dentro de las directivas 'CMD' or 'ENTRYPOINT'.
+
+Autocorrección:
 
 ### Healthcheck
 Se considera una buena práctica de seguridad la inclusión de la instrucción HEALTCHECK en las imagenes con el fin de asegurar que se chequean el estado de los contenedores en ejecución.
 El objetivo de incluir la instrucción HEALTCHECK es la de controlar la disponibilidad de nuestro servicio. Añadiendo esta instrucción en el Dockerfile nos aseguramos que una vez que el contenedor se encuentra en ejecución el demonio de docker chequeará periódicamente el estado de nuestra instancia en ejecución, el demonio de Docker podría terminar contenedores que no estén respondiendo correctamente al mecanismo de healthcheck e instanciar nuevos contenedores. 
+
+Autocorrección: 
 Como ejemplo de una correcta implementación del mecanismo de healtcheck en la aplicación creada para este TFM, hemos creado un endpoint para chequear el estado del aplicación, este mecanismo devolverá OK si la aplicación está correctamente desplegada y en ejecución. Para utilizarlo añadimos en nuestro Dockerfile la siguiente instrucción:
 
 HEALTHCHECK --interval=5m --timeout=3s CMD curl -f http://localhost/sds/health || exit 1
@@ -54,7 +59,7 @@ Aunque ADD y COPY son funcionalmente similares, generalmente COPY debe ser utili
 
 El comando ADD tiene algunas otras características (como la extracción de ficheros locales .tar o la inclusión de ficheros remotos mediante URL. Estos usos son muy específicos y puntuales.
 
-Correcciones implementadas:
+Autocorrección:
 While ADD has some features (like local-only tar extraction and remote URL support) that are not immediately obvious. Consequently, the best use for ADD is local tar file auto-extraction into the image, as in ADD rootfs.tar.xz /.
 Care needs to be taken in implementing this control if the application requires functionality that is part of the ADD instruction, for example, if you need to retrieve files from remote URLS. En estos casos es preferible utilizar wget:
 
