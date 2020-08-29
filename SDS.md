@@ -1,7 +1,7 @@
 # Introducción y contexto.
 
 
-El objetivo del presente trabajo es describir el proceso de diseño y desarrollo de una herramienta capaz de analizar y aplicar buenas prácticas de seguridad sobre contenedores e imágenes Docker. El proyecto se plantea como trabajo de fin de master del 'Master en Ciberseguridad y Privacidad' por la Universidad Rey Juan Carlos.
+El objetivo del trabajo es describir el proceso de diseño y desarrollo de una herramienta capaz de analizar y aplicar buenas prácticas de seguridad sobre contenedores e imágenes Docker. El proyecto se plantea como trabajo de fin de master del 'Master en Ciberseguridad y Privacidad' por la Universidad Rey Juan Carlos.
  
 El presente documento pretende presentar en detalle el estudio, análisis, arquitectura e implementación de una aplicación realizada desde cero para analizar y aplicar buenas prácticas de seguridad sobre contenedores e imágenes Docker.
 
