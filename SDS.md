@@ -110,7 +110,7 @@ Para mitigar esta vulnerabilidad se realizan validaciones basadas en whitelistin
 * Tests de componente
 * Tests de integración
 
-## Arquitectura de despliegue
+## Arquitectura de despliegue y ejecución
 Despliegue e integración continua en plataforma cloud (Heroku). Se han configurado dos acciones o pipelines en github para facilitar una aproximación de integración y despliegue continuo.
 * Pipeline de integración continua. Tests con distintas versiones, referencia al pipeline en el anexo.
 * Pipeline de despliegue continuo. Creación de contenedor Docker y despliegue del contenedor en plataforma Cloud, referencia al pipeline en el anexo. 
@@ -123,14 +123,14 @@ Despliegue e integración continua en plataforma cloud (Heroku). Se han configur
 
 # Bibliografía.
 # Anexos
-##Covertura de test unitarios, componentes e integración
+##Cobertura de test unitarios, componentes e integración
 Mediante herramienta coverage en pipeline
 ##Escaneo de calidad de código
 Mediante herramienta Lint
 ##Sonar
 Integración son Sonar
 ##Vulnerabilidades
-Análisis de dependencias ocon snyk
+Análisis de dependencias con snyk
 
 
 
