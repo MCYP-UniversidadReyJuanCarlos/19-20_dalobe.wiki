@@ -110,7 +110,7 @@ Existen algunas herramientas de detección de vulnerabilidades pero no se han en
 
 El desarrollo de la aplicación se ha realizado mediante el lenguaje de programación Python.
 
-
+![Diagrama de arquitectura](https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/blob/master/resources/SDS_architecture.png)
 
 Para la implementación y desarrollo de la aplicación se han utilizado buenas prácticas en el desarrollo de aplicaciones, entre ellas:
 -Desarrollo guiado por Tests (TDD)
