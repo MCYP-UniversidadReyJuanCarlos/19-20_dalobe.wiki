@@ -71,7 +71,7 @@ El desarrollo de la aplicación se ha realizado de una manera incremental e iter
 
 El desarrollo de la aplicación será mediante el lenguaje de programación Python.
 Para la implementación y desarrollo de la aplicación se utilizarán buenas prácticas de desarrollo:
--Desarrollo guiado por TDD
+-Desarrollo guiado por Tests (TDD)
 -Gitflow
 -Separación de capas (API, servicio e infraestructura)
 -Pipeline y control de cambios en rama master
@@ -84,12 +84,13 @@ También se ha implementado una aplicación que sirve de frontal. Para el desarr
 
 La aplicación se ha diseñado y probado para no ser vulnerable a los ataques más utilizados y listados en OWASP top 10. A continuación enumeramos las medidas implementadas para evitar dichas vulnerabilidades.
 
-### Validaciones de datos de entrada
+#### Controles de seguridad en la aplicación
+* Validaciones de datos de entrada
 Los datos de entrada de la aplicación en para el análisis dinámico es el identificador del contenedor en ejecución.
 Para el análisis estático el parámetro de entrada será un fichero Dockerfile.
 Para ambos datos de entrada se realizará una validación basada en whitelisting para permitir solo carácteres válidos y evitar comportamientos fallidos e inseguros de la aplicación.
 
-### XSS
+* XSS
 Al contar la aplicación con un frontal web en el que el usuario puede introducir su Dockerfile, debemos sanitizar y validar correctamente este dato de entrada así como el encoding de la salida que se mostrará en la interfaz de usuario para evitar posibles ataques de CrossSiteScripting.
 Teniendo en cuenta que el framework utilizado para generar el frontal web es Jinja2, utilizamos la funcionalidad que nos proporciona este framework para introducir el auto escapado automático de la respuesta. Para ello, configuramos las siguientes opciones en la generación de nuestro template en nuestro servidor:
 
@@ -100,20 +101,24 @@ _)_
 
 Los templates de jinja2 pueden ser vulnerables a ataques de XSS si el entorno de ejecución tiene la opción de 'autoscape' a 'False'. Con las opciones anteriores explicitamente establecemos dicha opción a True para prevenir este tipo de ataques.
 
-### Server Side Template Injection
+* Server Side Template Injection
 El framework utilizado para generar el frontal web es Jinja2, es un motor de templates html que renderiza la página en el lado servidor de la aplicación. Este tipo de implementación puede ser vulnerable a ataques de tipo 'Server Side Template Injection', referencia.
 Para mitigar esta vulnerabilidad se realizan validaciones basadas en whitelisting en las entradas de usuario. En nuestro caso, el fichero Dockerfile a analizar.
 
+####Estrategia de testing
+*Tests unitarios
+*Tests de componente
+*Tests de integración
+
 ## Arquitectura de despliegue
- 
+Despliegue e integración continua en plataforma cloud (Heroku). Se han configurado dos acciones o pipelines en github para facilitar una aproximación de integración y despliegue continuo.
+* Pipeline de integración continua. Tests con distintas versiones, referencia al pipeline en el anexo.
+* Pipeline de despliegue continuo. Creación de contenedor Docker y despliegue del contenedor en plataforma Cloud, referencia al pipeline en el anexo. 
 
 # Conclusiones y trabajo futuro.
-## Implementación de validaciones adicionales
+### Implementación de validaciones adicionales
 [..]
-## Integración con github mediante OAuth2
-[..]
-## Despliegue en plataforma cloud
-Despliegue en plataforma cloud con publicación de endpoint para validar Dockerfile a través de su contenido.
+### Integración con github mediante OAuth2
 [..]
 
 # Bibliografía.
