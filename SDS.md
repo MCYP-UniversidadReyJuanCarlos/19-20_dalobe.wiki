@@ -105,10 +105,10 @@ Los templates de jinja2 pueden ser vulnerables a ataques de XSS si el entorno de
 El framework utilizado para generar el frontal web es Jinja2, es un motor de templates html que renderiza la página en el lado servidor de la aplicación. Este tipo de implementación puede ser vulnerable a ataques de tipo 'Server Side Template Injection', referencia.
 Para mitigar esta vulnerabilidad se realizan validaciones basadas en whitelisting en las entradas de usuario. En nuestro caso, el fichero Dockerfile a analizar.
 
-####Estrategia de testing
-*Tests unitarios
-*Tests de componente
-*Tests de integración
+#### Estrategia de testing
+* Tests unitarios
+* Tests de componente
+* Tests de integración
 
 ## Arquitectura de despliegue
 Despliegue e integración continua en plataforma cloud (Heroku). Se han configurado dos acciones o pipelines en github para facilitar una aproximación de integración y despliegue continuo.
