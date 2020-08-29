@@ -16,7 +16,8 @@ Otro de los objetivos de este trabajo es aplicar e implementar la aplicación ut
 * Estudio del CIS Benchmark
 * Desarrollo de una aplicación de análisis de seguridad desde cero
 * Implementación mediante un lenguaje de programación sin experiencia previa: Python
-* Análisis y selección de las buenas prácticas implementadas, dentro de los controles listados por el CIS Benchmark se han seleccionada algunas de ellas basándonos en dos criterios:
+
+El análisis y selección de las buenas prácticas implementadas, dentro de los controles listados por el CIS Benchmark se ha realizado basándonos en los siguientes criterios:
 
 - La vulnerabilidad/buena práctica no implementada no es detectable mediante el enfoque estático/dinámico que proporciona la aplicación. Existen buenas prácticas difícilmente detectables, por ejemplo, relacionadas con una incorrecta instalación del demonio de Docker en la máquina host.
 - La complejidad técnica de la buena práctica dificulta la implementación su corrección. Muchas de las medidas y buenas prácticas del CIS Benchmark tiene un transfondo técnico muy importante que dificulta su detección y en la mayoría de caso sus corrección. Como se ha descrito en los objetivos de esta memoria, la aplicación tiene como objetivo no sólo la detección sino sobretodo la corrección o aplicación de buenas prácticas sobre la imagen o contenedor Docker.
