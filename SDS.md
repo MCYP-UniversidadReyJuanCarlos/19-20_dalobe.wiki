@@ -130,13 +130,13 @@ La herramienta queda desplegada y accesible en la siguiente url:
 
 # Bibliografía.
 # Anexos
-##Cobertura de test unitarios, componentes e integración
+## Cobertura de test unitarios, componentes e integración
 Mediante herramienta coverage en pipeline
-##Escaneo de calidad de código
+## Escaneo de calidad de código
 Mediante herramienta Lint
-##Sonar
+## Sonar
 Integración son Sonar
-##Vulnerabilidades
+## Vulnerabilidades
 Análisis de dependencias con snyk
 
 
