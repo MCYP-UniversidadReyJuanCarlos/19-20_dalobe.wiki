@@ -14,10 +14,15 @@ Análisis de las herramientas más relevantes de detección de vulnerabilidades 
 Estudio del CIS Benchmark
 Desarrollo de una aplicación de análisis de seguridad desde cero
 Implementación mediante un lenguaje de programación sin experiencia previa: Python
+Análisis y selección de las buenas prácticas implementadas, dentro de los controles listados por el CIS Benchmark se han seleccionada algunas de ellas basándonos en dos criterios:
 
-# Planificación y metodología.
-El desarrollo de la aplicación se ha realizado de una manera incremental e iterativa.
-Las funcionalidades que se han incluido son las siguientes:
+- La vulnerabilidad/buena práctica no implementada no es detectable mediante el enfoque estático/dinámico que proporciona la aplicación. Existen buenas prácticas difícilmente detectables, por ejemplo, relacionadas con una incorrecta instalación del demonio de Docker en la máquina host.
+- La complejidad técnica de la buena práctica dificulta la implementación su corrección. Muchas de las medidas y buenas prácticas del CIS Benchmark tiene un transfondo técnico muy importante que dificulta su detección y en la mayoría de caso sus corrección. Como se ha descrito en los objetivos de esta memoria, la aplicación tiene como objetivo no sólo la detección sino sobretodo la corrección o aplicación de buenas prácticas sobre la imagen o contenedor Docker.
+- Buenas prácticas que generalmente no son implementadas (por ejemplo: HEALTHCHECK)
+- Buenas prácticas que generalmente son implementadas incorrectamente (por ejemplo: COPY/ADD)
+
+# Funcionalidades
+A continuación listaremos y describiremos los distintos controles analizados e implementados tanto para el enfoque dinámico de la aplicación como para el enfoque estático:
 ## Análisis dinámico de seguridad de un contenedor Docker en ejecución
 Este análisis se ha implementado obteniendo la información de un contenedor Docker y a partir de dicha información se extraen posibles vulnerabilides que pueden corregirse. Para realizar este escaneo la aplicación debe estar ejecutándose dentro de la misma máquina donde está ejecutándose el contenedor Docker. Para la comunicación e integración entre nuestra aplicación y el contenedor Docker se ha utilizado el SDK de Docker para Python.
 
@@ -25,6 +30,12 @@ Los controles y mejores prácticas de que se han implementado en esta aproximaci
 - ...
 
 ## Análisis estático de seguridad de una imagen Docker a partir de su Dockerfile
+Los controles y mejores prácticas de que se han implementado en esta aproximación son las siguientes:
+- ...
+
+# Planificación y metodología.
+El desarrollo de la aplicación se ha realizado de una manera incremental e iterativa.
+
 
 # Estado del arte.  
 # Desarrollo/Implementación/Arquitectura
