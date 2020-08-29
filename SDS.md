@@ -109,6 +109,9 @@ Existen algunas herramientas de detección de vulnerabilidades pero no se han en
 ## Arquitectura de desarrollo
 
 El desarrollo de la aplicación se ha realizado mediante el lenguaje de programación Python.
+
+
+
 Para la implementación y desarrollo de la aplicación se han utilizado buenas prácticas en el desarrollo de aplicaciones, entre ellas:
 -Desarrollo guiado por Tests (TDD)
 -Uso de git, desarrollo en ramas en integración posterior en rama master.
