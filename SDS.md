@@ -63,23 +63,28 @@ La razón es que añadiendo instrucciones de actualización en una única línea
 
 # Planificación y metodología.
 El desarrollo de la aplicación se ha realizado de una manera incremental e iterativa.
+Para gestión de tareas se ha utilizado el tablero proporcionado por github: [https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/projects/1](https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/projects/1)
 
 
-# Estado del arte.  
+# Estado del arte
+Existen algunas herramientas de detección de vulnerabilides pero no se han encontrado herramientas
+
+
 # Desarrollo/Implementación/Arquitectura
 ## Arquitectura de desarrollo
 
 El desarrollo de la aplicación será mediante el lenguaje de programación Python.
 Para la implementación y desarrollo de la aplicación se utilizarán buenas prácticas de desarrollo:
 -Desarrollo guiado por Tests (TDD)
--Gitflow
+-Uso de git, ramas pequeñas.
 -Separación de capas (API, servicio e infraestructura)
--Pipeline y control de cambios en rama master
+-Pipeline de integración continua
+-Pipeline de despliegue continuo.
 -Aplicación de buenas prácticas de seguridad de aplicaciones (validaciones de datos de entrada, validación de dependencias, …)
 
 La aplicación proporciona una API rest definida mediante la especificación OpenAPI, puede consultarse aquí:...
 Esta API proporciona el acceso tanto para el análisis dinámico como el análisis estático de vulnerabilidades.
-El Backend de la aplicación está desarrollo con Python, utilizando el framework Flask para la implementación de los endpoints de API y de Front.
+El Backend de la aplicación está desarrollo con Python, utilizando el framework Flask para la implementación de los endpoints de API y de Front. Dificultad en el parseo de un Dockerfile, generación de estructuras de datos que faciliten el tratamiento y chequeo del uso de las distintas instrucciones utilizadas (COPY, ADD, USERADD, HEALTHCHECK, ...). Se ha realizado un gran esfuerzo para facilitar distintas implementaciones futuras.
 También se ha implementado una aplicación que sirve de frontal. Para el desarrollo de la aplicación se ha utilizado un motor de templates para Python, jinja2.
 
 La aplicación se ha diseñado y probado para no ser vulnerable a los ataques más utilizados y listados en OWASP top 10. A continuación enumeramos las medidas implementadas para evitar dichas vulnerabilidades.
@@ -113,7 +118,9 @@ Para mitigar esta vulnerabilidad se realizan validaciones basadas en whitelistin
 ## Arquitectura de despliegue y ejecución
 Despliegue e integración continua en plataforma cloud (Heroku). Se han configurado dos acciones o pipelines en github para facilitar una aproximación de integración y despliegue continuo.
 * Pipeline de integración continua. Tests con distintas versiones, referencia al pipeline en el anexo.
-* Pipeline de despliegue continuo. Creación de contenedor Docker y despliegue del contenedor en plataforma Cloud, referencia al pipeline en el anexo. 
+* Pipeline de despliegue continuo. Creación de contenedor Docker y despliegue del contenedor en plataforma Cloud, referencia al pipeline en el anexo.
+La herramienta queda desplegada y accesible en la siguiente url: 
+[http://sds-application.herokuapp.com/](http://sds-application.herokuapp.com/)
 
 # Conclusiones y trabajo futuro.
 ### Implementación de validaciones adicionales
