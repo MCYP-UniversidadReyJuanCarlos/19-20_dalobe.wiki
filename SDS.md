@@ -5,7 +5,7 @@ El objetivo del trabajo es describir el proceso de diseño y desarrollo de una h
  
 En este documento se presentará en detalle el estudio, análisis, arquitectura e implementación de una aplicación realizada desde cero para analizar y aplicar buenas prácticas de seguridad sobre contenedores e imágenes Docker.
 
-Para la realización del trabajo tomaremos como referencia el análisis de CIS Docker Benchmark [[https://www.cisecurity.org/benchmark/docker/](https://www.cisecurity.org/benchmark/docker/)], a partir de dicho documento se implementará la detección y corrección de un subcojunto de de buenas prácticas definidas en dicho documento.
+Para la realización del trabajo se ha tomado como referencia el análisis de CIS Docker Benchmark [[https://www.cisecurity.org/benchmark/docker/](https://www.cisecurity.org/benchmark/docker/)], a partir de dicho documento se ha implementado la detección y corrección de un subcojunto de de buenas prácticas definidas en dicho documento.
 
 Para a detección y corrección la herramienta se podrá ejecutar utilizando un enfoque estático o dinámico.
 
