@@ -32,18 +32,24 @@ El análisis y selección de las buenas prácticas se ha realizado basándonos e
 
 # Funcionalidades
 A continuación listaremos y describiremos los distintos controles analizados e implementados en la aplicación.
-Dichas controles o buenas prácticas se han seleccionado basándonos en los criterios anteriormente descritos.
+Dichas controles o buenas prácticas se han seleccionado basándonos en los criterios anteriormente descritos. Para cada control se describirá brevemente, cómo se ha implementado la detección tanto en el enfoque estático como en el dinámico y la autocorrección generada en el Dockerfile.
 
 ### Contenedor en ejecución con usuario root
+#### Descripción
 Se considera una buena práctica ejecutar el contenedor como usuario no root cuando sea posible. Esto puede ser realizado mediante la directiva USER en el Dockerfile o través de la ejecuión de instrucciones dentro de las directivas 'CMD' or 'ENTRYPOINT'.
 
-Autocorrección:
+#### Detección:
+
+#### Autocorrección:
 
 ### Healthcheck
+#### Descripción
 Se considera una buena práctica de seguridad la inclusión de la instrucción HEALTCHECK en las imagenes con el fin de asegurar que se chequean el estado de los contenedores en ejecución.
-El objetivo de incluir la instrucción HEALTCHECK es la de controlar la disponibilidad de nuestro servicio. Añadiendo esta instrucción en el Dockerfile nos aseguramos que una vez que el contenedor se encuentra en ejecución el demonio de docker chequeará periódicamente el estado de nuestra instancia en ejecución, el demonio de Docker podría terminar contenedores que no estén respondiendo correctamente al mecanismo de healthcheck e instanciar nuevos contenedores. 
+El objetivo de incluir la instrucción HEALTCHECK es la de controlar la disponibilidad de nuestro servicio. Añadiendo esta instrucción en el Dockerfile nos aseguramos que una vez que el contenedor se encuentra en ejecución el demonio de docker chequeará periódicamente el estado de nuestra instancia en ejecución, el demonio de Docker podría terminar contenedores que no estén respondiendo correctamente al mecanismo de healthcheck e instanciar nuevos contenedores.
 
-Autocorrección: 
+#### Detección
+
+#### Autocorrección
 Como ejemplo de una correcta implementación del mecanismo de healtcheck en la aplicación creada para este TFM, hemos creado un endpoint para chequear el estado del aplicación, este mecanismo devolverá OK si la aplicación está correctamente desplegada y en ejecución. Para utilizarlo añadimos en nuestro Dockerfile la siguiente instrucción:
 
 HEALTHCHECK --interval=5m --timeout=3s CMD curl -f http://localhost/sds/health || exit 1
