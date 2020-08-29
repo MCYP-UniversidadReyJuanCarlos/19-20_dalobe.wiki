@@ -54,7 +54,6 @@ Esta API proporciona el acceso tanto para el análisis dinámico como el anális
 El Backend de la aplicación está desarrollo con Python, utilizando el framework Flask para la implementación de los endpoints de API y de Front.
 También se ha implementado una aplicación que sirve de frontal. Para el desarrollo de la aplicación se ha utilizado un motor de templates para Python, jinja2.
 
-## Implementación de controles de seguridad
 La aplicación se ha diseñado y probado para no ser vulnerable a los ataques más utilizados y listados en OWASP top 10. A continuación enumeramos las medidas implementadas para evitar dichas vulnerabilidades.
 
 ### Validaciones de datos de entrada
