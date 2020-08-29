@@ -113,12 +113,12 @@ El desarrollo de la aplicación se ha realizado mediante el lenguaje de programa
 ![Diagrama de arquitectura](https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/blob/master/resources/SDS_architecture.png)
 
 Para la implementación y desarrollo de la aplicación se han utilizado buenas prácticas en el desarrollo de aplicaciones, entre ellas:
--Desarrollo guiado por Tests (TDD)
--Uso de git, desarrollo en ramas en integración posterior en rama master.
--Separación de capas en la aplicación (API, servicio e infraestructura).
--Desarrollo de un pipeline de integración continua.
--Desarrollo de un pipeline de despliegue continuo.
--Aplicación de buenas prácticas de seguridad de aplicaciones (validaciones de datos de entrada, validación de dependencias, …)
+- Desarrollo guiado por Tests (TDD)
+- Uso de git, desarrollo en ramas en integración posterior en rama master.
+- Separación de capas en la aplicación (API, servicio e infraestructura).
+- Desarrollo de un pipeline de integración continua.
+- Desarrollo de un pipeline de despliegue continuo.
+- Aplicación de buenas prácticas de seguridad de aplicaciones (validaciones de datos de entrada, validación de dependencias, …)
 
 La aplicación proporciona una API rest definida mediante la especificación OpenAPI, puede consultarse aquí:
 [https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/blob/master/api/sdsapi_v1.0.0.yaml](https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/blob/master/api/sdsapi_v1.0.0.yaml)
