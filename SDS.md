@@ -9,6 +9,8 @@ Caso de uso: Un devops se descarga una imagen desde docker hub y ejecutándo en 
 Enfoque Estático: A partir de un fichero Dockerfile, la herramienta parseará e identificará posibles vulnerabilidades. La salida de este proceso será un reporte con las vulnerabilidades encontradas y un fichero Dockerfile con las correcciones.
 Caso de uso: Dentro de los distintos pipelines de la organización, al detectar un repositorio de una aplicación con Dockerfile, se analiza y se sugiere un Dockerfile con las mejoras en materia de seguridad.
 
+Otro de los objetivos de este trabajo es aplicar e implementar la aplicación utilizando los conceptos aprendidos en distintas asignaturas de cara a realizar un desarrollo de software seguro.
+
 # Objetivos
 Análisis de las herramientas más relevantes de detección de vulnerabilidades sobre Docker
 Estudio del CIS Benchmark
@@ -82,10 +84,13 @@ Para la implementación y desarrollo de la aplicación se utilizarán buenas pr�
 -Pipeline de despliegue continuo.
 -Aplicación de buenas prácticas de seguridad de aplicaciones (validaciones de datos de entrada, validación de dependencias, …)
 
-La aplicación proporciona una API rest definida mediante la especificación OpenAPI, puede consultarse aquí:...
+La aplicación proporciona una API rest definida mediante la especificación OpenAPI, puede consultarse aquí:
+[https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/blob/master/api/sdsapi_v1.0.0.yaml](https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/blob/master/api/sdsapi_v1.0.0.yaml)
+
 Esta API proporciona el acceso tanto para el análisis dinámico como el análisis estático de vulnerabilidades.
+
 El Backend de la aplicación está desarrollo con Python, utilizando el framework Flask para la implementación de los endpoints de API y de Front. Dificultad en el parseo de un Dockerfile, generación de estructuras de datos que faciliten el tratamiento y chequeo del uso de las distintas instrucciones utilizadas (COPY, ADD, USERADD, HEALTHCHECK, ...). Se ha realizado un gran esfuerzo para facilitar distintas implementaciones futuras.
-También se ha implementado una aplicación que sirve de frontal. Para el desarrollo de la aplicación se ha utilizado un motor de templates para Python, jinja2.
+También se ha implementado una aplicación con interfaz de usuario. Para el desarrollo de la aplicación se ha utilizado un motor de templates para Python, jinja2. La aplicación es responsive y se adapta a distintos dispositivos/resoluciones.
 
 La aplicación se ha diseñado y probado para no ser vulnerable a los ataques más utilizados y listados en OWASP top 10. A continuación enumeramos las medidas implementadas para evitar dichas vulnerabilidades.
 
