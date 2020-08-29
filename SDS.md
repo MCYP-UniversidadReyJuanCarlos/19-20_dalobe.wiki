@@ -22,16 +22,44 @@ Análisis y selección de las buenas prácticas implementadas, dentro de los con
 - Buenas prácticas que generalmente son implementadas incorrectamente (por ejemplo: COPY/ADD)
 
 # Funcionalidades
-A continuación listaremos y describiremos los distintos controles analizados e implementados tanto para el enfoque dinámico de la aplicación como para el enfoque estático:
-## Análisis dinámico de seguridad de un contenedor Docker en ejecución
-Este análisis se ha implementado obteniendo la información de un contenedor Docker y a partir de dicha información se extraen posibles vulnerabilides que pueden corregirse. Para realizar este escaneo la aplicación debe estar ejecutándose dentro de la misma máquina donde está ejecutándose el contenedor Docker. Para la comunicación e integración entre nuestra aplicación y el contenedor Docker se ha utilizado el SDK de Docker para Python.
+A continuación listaremos y describiremos los distintos controles analizados e implementados en la aplicación.
+Dichas controles o buenas prácticas se han seleccionado basándonos en los criterios anteriormente descritos.
 
-Los controles y mejores prácticas de que se han implementado en esta aproximación son las siguientes:
-- ...
+### Contenedor en ejecución con usuario root
 
-## Análisis estático de seguridad de una imagen Docker a partir de su Dockerfile
-Los controles y mejores prácticas de que se han implementado en esta aproximación son las siguientes:
-- ...
+### Healthcheck
+Se considera una buena práctica de seguridad la inclusión de la instrucción HEALTCHECK en las imagenes con el fin de asegurar que se chequean el estado de los contenedores en ejecución.
+El objetivo de incluir la instrucción HEALTCHECK es la de controlar la disponibilidad de nuestro servicio. Añadiendo esta instrucción en el Dockerfile nos aseguramos que una vez que el contenedor se encuentra en ejecución el demonio de docker chequeará periódicamente el estado de nuestra instancia en ejecución, el demonio de Docker podría terminar contenedores que no estén respondiendo correctamente al mecanismo de healthcheck e instanciar nuevos contenedores. 
+Como ejemplo de una correcta implementación del mecanismo de healtcheck en la aplicación creada para este TFM, hemos creado un endpoint para chequear el estado del aplicación, este mecanismo devolverá OK si la aplicación está correctamente desplegada y en ejecución. Para utilizarlo añadimos en nuestro Dockerfile la siguiente instrucción:
+
+HEALTHCHECK --interval=5m --timeout=3s CMD curl -f http://localhost/sds/health || exit 1
+
+### Uso de COPY en lugar de ADD
+Aunque ADD y COPY son funcionalmente similares, generalmente COPY debe ser utilizado. Las razones son porque es más transparente que ADD y solo soporta el copiado de ficheros locales en el contenedor:
+
+`ADD requirements.txt /tmp/`
+
+>>>>>>
+
+`COPY requirements.txt /tmp/`
+
+El comando ADD tiene algunas otras características (como la extracción de ficheros locales .tar o la inclusión de ficheros remotos mediante URL. Estos usos son muy específicos y puntuales.
+
+Correcciones implementadas:
+While ADD has some features (like local-only tar extraction and remote URL support) that are not immediately obvious. Consequently, the best use for ADD is local tar file auto-extraction into the image, as in ADD rootfs.tar.xz /.
+Care needs to be taken in implementing this control if the application requires functionality that is part of the ADD instruction, for example, if you need to retrieve files from remote URLS. En estos casos es preferible utilizar wget:
+
+`ADD http://example.com/big.tar.xz /usr/src/things/`
+
+>>>>>>
+
+`RUN mkdir -p /usr/src/things \`
+    `&& curl -SL http://example.com/big.tar.xz`
+
+### Verificación que las instrucciones de actualización no están aisladas en el Dockerfile
+No se deben utilizar instrucciones de actualizaciones del gestor de paquetes del SO tales como 'apt-get uptdate' o 'yum update' aisladas en una sola línea.
+La razón es que añadiendo instrucciones de actualización en una única línea en el Dockerfile  causará que la capa que genera la actualización en la creación de la imagen sea cacheada. Esto implica, que la siguiente vez que se construya una imagen utilizando la misma instrucción se utilizará la capa previamente cacheada, evitando que posibles actualizaciones sean aplicadas.
+
 
 # Planificación y metodología.
 El desarrollo de la aplicación se ha realizado de una manera incremental e iterativa.
@@ -78,42 +106,6 @@ Para mitigar esta vulnerabilidad se realizan validaciones basadas en whitelistin
 
 ## Arquitectura de despliegue
  
-# Validaciones y correciones.
-### Contenedor en ejecución con usuario root
-
-### Healthcheck
-Se considera una buena práctica de seguridad la inclusión de la instrucción HEALTCHECK en las imagenes con el fin de asegurar que se chequean el estado de los contenedores en ejecución.
-El objetivo de incluir la instrucción HEALTCHECK es la de controlar la disponibilidad de nuestro servicio. Añadiendo esta instrucción en el Dockerfile nos aseguramos que una vez que el contenedor se encuentra en ejecución el demonio de docker chequeará periódicamente el estado de nuestra instancia en ejecución, el demonio de Docker podría terminar contenedores que no estén respondiendo correctamente al mecanismo de healthcheck e instanciar nuevos contenedores. 
-Como ejemplo de una correcta implementación del mecanismo de healtcheck en la aplicación creada para este TFM, hemos creado un endpoint para chequear el estado del aplicación, este mecanismo devolverá OK si la aplicación está correctamente desplegada y en ejecución. Para utilizarlo añadimos en nuestro Dockerfile la siguiente instrucción:
-
-HEALTHCHECK --interval=5m --timeout=3s CMD curl -f http://localhost/sds/health || exit 1
-
-### COPY en lugar de ADD
-Aunque ADD y COPY son funcionalmente similares, generalmente COPY debe ser utilizado. Las razones son porque es más transparente que ADD y solo soporta el copiado de ficheros locales en el contenedor:
-
-`ADD requirements.txt /tmp/`
-
->>>>>>
-
-`COPY requirements.txt /tmp/`
-
-El comando ADD tiene algunas otras características (como la extracción de ficheros locales .tar o la inclusión de ficheros remotos mediante URL. Estos usos son muy específicos y puntuales.
-
-Correcciones implementadas:
-While ADD has some features (like local-only tar extraction and remote URL support) that are not immediately obvious. Consequently, the best use for ADD is local tar file auto-extraction into the image, as in ADD rootfs.tar.xz /.
-Care needs to be taken in implementing this control if the application requires functionality that is part of the ADD instruction, for example, if you need to retrieve files from remote URLS. En estos casos es preferible utilizar wget:
-
-`ADD http://example.com/big.tar.xz /usr/src/things/`
-
->>>>>>
-
-`RUN mkdir -p /usr/src/things \`
-    `&& curl -SL http://example.com/big.tar.xz`
-
-### Ensure update instructions are not use alone in the Dockerfile
-No se deben utilizar instrucciones de actualizaciones del gestor de paquetes del SO tales como 'apt-get uptdate' o 'yum update' aisladas en una sola línea.
-La razón es que añadiendo instrucciones de actualización en una única línea en el Dockerfile  causará que la capa que genera la actualización en la creación de la imagen sea cacheada. Esto implica, que la siguiente vez que se construya una imagen utilizando la misma instrucción se utilizará la capa previamente cacheada, evitando que posibles actualizaciones sean aplicadas.
-
 
 # Conclusiones y trabajo futuro.
 ## Implementación de validaciones adicionales
