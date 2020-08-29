@@ -38,9 +38,9 @@ Dichas controles o buenas prácticas se han seleccionado basándonos en los crit
 #### Descripción
 Se considera una buena práctica ejecutar el contenedor como usuario no root cuando sea posible. Esto puede ser realizado mediante la directiva USER en el Dockerfile o través de la ejecuión de instrucciones dentro de las directivas 'CMD' or 'ENTRYPOINT'.
 
-#### Detección:
+#### Detección
 
-#### Autocorrección:
+#### Autocorrección
 
 ### Healthcheck
 #### Descripción
@@ -55,6 +55,7 @@ Como ejemplo de una correcta implementación del mecanismo de healtcheck en la a
 HEALTHCHECK --interval=5m --timeout=3s CMD curl -f http://localhost/sds/health || exit 1
 
 ### Uso de COPY en lugar de ADD
+#### Descripción
 Aunque ADD y COPY son funcionalmente similares, generalmente COPY debe ser utilizado. Las razones son porque es más transparente que ADD y solo soporta el copiado de ficheros locales en el contenedor:
 
 `ADD requirements.txt /tmp/`
@@ -64,8 +65,9 @@ Aunque ADD y COPY son funcionalmente similares, generalmente COPY debe ser utili
 `COPY requirements.txt /tmp/`
 
 El comando ADD tiene algunas otras características (como la extracción de ficheros locales .tar o la inclusión de ficheros remotos mediante URL. Estos usos son muy específicos y puntuales.
+#### Detección
 
-Autocorrección:
+#### Autocorrección
 While ADD has some features (like local-only tar extraction and remote URL support) that are not immediately obvious. Consequently, the best use for ADD is local tar file auto-extraction into the image, as in ADD rootfs.tar.xz /.
 Care needs to be taken in implementing this control if the application requires functionality that is part of the ADD instruction, for example, if you need to retrieve files from remote URLS. En estos casos es preferible utilizar wget:
 
@@ -77,9 +79,12 @@ Care needs to be taken in implementing this control if the application requires 
     `&& curl -SL http://example.com/big.tar.xz`
 
 ### Verificación que las instrucciones de actualización no están aisladas en el Dockerfile
+#### Descripción
 No se deben utilizar instrucciones de actualizaciones del gestor de paquetes del SO tales como 'apt-get uptdate' o 'yum update' aisladas en una sola línea.
 La razón es que añadiendo instrucciones de actualización en una única línea en el Dockerfile  causará que la capa que genera la actualización en la creación de la imagen sea cacheada. Esto implica, que la siguiente vez que se construya una imagen utilizando la misma instrucción se utilizará la capa previamente cacheada, evitando que posibles actualizaciones sean aplicadas.
+#### Detección
 
+#### Autocorrección
 
 # Planificación y metodología.
 El desarrollo de la aplicación se ha realizado de una manera incremental e iterativa.
@@ -87,19 +92,19 @@ Para gestión de tareas se ha utilizado el tablero proporcionado por github: [ht
 
 
 # Estado del arte
-Existen algunas herramientas de detección de vulnerabilides pero no se han encontrado herramientas
+Existen algunas herramientas de detección de vulnerabilidades pero no se han encontrado herramientas relevantes que implementen o sugieran las correcciones necesarias.
 
 
 # Desarrollo/Implementación/Arquitectura
 ## Arquitectura de desarrollo
 
-El desarrollo de la aplicación será mediante el lenguaje de programación Python.
-Para la implementación y desarrollo de la aplicación se utilizarán buenas prácticas de desarrollo:
+El desarrollo de la aplicación se ha realizado mediante el lenguaje de programación Python.
+Para la implementación y desarrollo de la aplicación se han utilizado buenas prácticas en el desarrollo de aplicaciones, entre ellas:
 -Desarrollo guiado por Tests (TDD)
--Uso de git, ramas pequeñas.
--Separación de capas (API, servicio e infraestructura)
--Pipeline de integración continua
--Pipeline de despliegue continuo.
+-Uso de git, desarrollo en ramas en integración posterior en rama master.
+-Separación de capas en la aplicación (API, servicio e infraestructura).
+-Desarrollo de un pipeline de integración continua.
+-Desarrollo de un pipeline de despliegue continuo.
 -Aplicación de buenas prácticas de seguridad de aplicaciones (validaciones de datos de entrada, validación de dependencias, …)
 
 La aplicación proporciona una API rest definida mediante la especificación OpenAPI, puede consultarse aquí:
@@ -133,23 +138,29 @@ Los templates de jinja2 pueden ser vulnerables a ataques de XSS si el entorno de
 El framework utilizado para generar el frontal web es Jinja2, es un motor de templates html que renderiza la página en el lado servidor de la aplicación. Este tipo de implementación puede ser vulnerable a ataques de tipo 'Server Side Template Injection', referencia.
 Para mitigar esta vulnerabilidad se realizan validaciones basadas en whitelisting en las entradas de usuario. En nuestro caso, el fichero Dockerfile a analizar.
 
+* Validación de dependencias
+En el desarrollo de aplicaciones la mayor parte del código que forma la aplicación lo forman las dependencias externas, en forma de librerias o herramientas externas. Por lo tanto, es imprescindible realizar una validación de herramientas y librerias a través de sus versiones para detectar posibles vulnerabilidades.
+
 #### Estrategia de testing
 * Tests unitarios
 * Tests de componente
 * Tests de integración
 
 ## Arquitectura de despliegue y ejecución
-Despliegue e integración continua en plataforma cloud (Heroku). Se han configurado dos acciones o pipelines en github para facilitar una aproximación de integración y despliegue continuo.
+El despliegue e integración continua se realiza en una plataforma cloud (Heroku). Se han configurado dos acciones o pipelines en github para facilitar una aproximación de integración y despliegue continuo.
 * Pipeline de integración continua. Tests con distintas versiones, referencia al pipeline en el anexo.
 * Pipeline de despliegue continuo. Creación de contenedor Docker y despliegue del contenedor en plataforma Cloud, referencia al pipeline en el anexo.
 La herramienta queda desplegada y accesible en la siguiente url: 
 [http://sds-application.herokuapp.com/](http://sds-application.herokuapp.com/)
 
-# Conclusiones y trabajo futuro.
-### Implementación de validaciones adicionales
-[..]
+# Conclusiones y trabajo futuro
+A continuación listamos distintas puntos de mejora, funcionalidades que pueden realizarse de cara a evolucionar la aplicación desarrollada.
+
+### Implementación de controles CIS Docker Benchmark
+En la aplicación están implementados un subconjunto de los controles definidos en el documento CIS Docker Benchmark. Para evolucionar la aplicación se podría continuar con el análisis de otros controles descritos en el documento.
+
 ### Integración con github mediante OAuth2
-[..]
+
 
 # Bibliografía.
 https://www.cisecurity.org/benchmark/docker/
