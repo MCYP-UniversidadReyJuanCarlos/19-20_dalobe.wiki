@@ -202,7 +202,9 @@ En el desarrollo de aplicaciones la mayor parte del código que forma la aplicac
 * Generación de una imagen Docker robusta
 El pipeline desarrollado para la generación de la imagen y su posterior despliegue en cloud se realiza generando una imagen Docker. El dockerfile se ha generado cumpliendo los controles y buenas prácticas que efectua la aplicación.
 
+Por ejemplo, para una correcta implementación del mecanismo de healthcheck en la aplicación, hemos creado un endpoint para chequear el estado del aplicación, este mecanismo devolverá OK si la aplicación está correctamente desplegada y en ejecución. Para utilizarlo añadimos en nuestro Dockerfile la siguiente instrucción:
 
+`HEALTHCHECK --interval=5m --timeout=3s CMD curl -f http://localhost/sds/health || exit 1`
 
 #### Estrategia de testing
 El desarrollo de la aplicación se ha realizado siguiendo una aproximación mediante TDD, es decir construyendo y guiando el desarrollo con la creación inicial de tests. La aplicación cuenta con los siguientes tipos de tests implementados:
