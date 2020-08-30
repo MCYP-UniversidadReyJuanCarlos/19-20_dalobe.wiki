@@ -197,6 +197,8 @@ Para mitigar esta vulnerabilidad se realizan validaciones basadas en whitelistin
 En el desarrollo de aplicaciones la mayor parte del código que forma la aplicación lo forman las dependencias externas, en forma de librerias o herramientas externas. Por lo tanto, es imprescindible realizar una validación de herramientas y librerias a través de sus versiones para detectar posibles vulnerabilidades.
 
 #### Estrategia de testing
+El desarrollo de la aplicación se ha realizado siguiendo una aproximación mediante TDD, es decir construyendo y guiando el desarrollo con la creación inicial de tests. La aplicación cuenta con los siguientes tipos de tests implementados:
+
 * Tests unitarios
 * Tests de componente
 * Tests de integración
@@ -218,9 +220,13 @@ En la aplicación están implementados un subconjunto de los controles definidos
 
 
 # Bibliografía.
-https://www.cisecurity.org/benchmark/docker/
-https://anchore.com/blog/difference-anchore-clair-coreos/
-https://landing.google.com/sre/resources/foundationsandprinciples/srs-book/
+
+* https://www.cisecurity.org/benchmark/docker/
+* https://anchore.com/blog/difference-anchore-clair-coreos/
+* https://landing.google.com/sre/resources/foundationsandprinciples/srs-book/
+* https://owasp.org/www-community/attacks/xss/
+* https://owasp.org/www-community/attacks/Server-Side_Includes_(SSI)_Injection
+* https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
 
 
 # Anexos
