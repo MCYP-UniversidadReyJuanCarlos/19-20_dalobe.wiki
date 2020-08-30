@@ -83,12 +83,16 @@ Se considera una buena práctica de seguridad la inclusión de la instrucción H
 El objetivo de incluir la instrucción HEALTHCHECK es la de controlar la disponibilidad de nuestro servicio. Añadiendo esta instrucción en el Dockerfile nos aseguramos que una vez que el contenedor se encuentra en ejecución el demonio de docker chequeará periódicamente el estado de nuestra instancia en ejecución, el demonio de Docker podría matar procesos de contenedores que no estén respondiendo correctamente a este mecanismo de healthcheck.
 
 #### Detección
+Para la detección en modo dinámico se utiliza el API para Python que proporciona Docker: [https://docker-py.readthedocs.io/en/stable/](https://docker-py.readthedocs.io/en/stable/).
+A través de dicho API, podemos inspeccionar un contenedor en ejecución y obtener el usuario del contenedor.
 
+`inspection = APIClient().inspect_container(container.name)`
+`healthcheck = (inspection.get("Config").get("Healthcheck"))`
+
+Para la detección de este control en modo estático, a partir de un Dockerfile, se utiliza un parseo para verificar el uso de la instrucción HEALTHCHECK incluida en dicho Dockerfile.
 
 #### Autocorrección
-Como ejemplo de una correcta implementación del mecanismo de healthcheck en la aplicación creada para este TFM, hemos creado un endpoint para chequear el estado del aplicación, este mecanismo devolverá OK si la aplicación está correctamente desplegada y en ejecución. Para utilizarlo añadimos en nuestro Dockerfile la siguiente instrucción:
 
-`HEALTHCHECK --interval=5m --timeout=3s CMD curl -f http://localhost/sds/health || exit 1`
 
 ### Uso de COPY en lugar de ADD
 #### Descripción
@@ -130,16 +134,15 @@ Para gestión de tareas se ha utilizado el tablero proporcionado por github: [ht
 # Estado del arte
 Existen algunas herramientas de detección de vulnerabilidades que han sido evaluadas durante la ejecución del trabajo, pero no se han encontrado herramientas relevantes que implementen o sugieran las correcciones necesarias en el Dockerfile, que es el objetivo principal del trabajo, a continuación se listan las principales herramientas existentes actualmente relativas a la detección de vulnerabilidades de seguridad en Docker:
 
-Clair: Proyecto opensource escrito en go.
+* Clair: Proyecto opensource escrito en go.
 
-Anchore: Proyecto opensource escrito en python: [https://github.com/anchore/anchore](https://github.com/anchore/anchore)
+* Anchore: Proyecto opensource escrito en python: [https://github.com/anchore/anchore](https://github.com/anchore/anchore)
 
-Dagda:
+* Dagda: Solución opensource desarrollada integramente en Python que permite el análisis en imágenes docker para la detección de vulnerabilidades conocidas, como troyanos, virus, malware y otros riesgos en imagenes y contenedores docker en ejecución. La herramienta realiza una carga inicial de vulnerabilidades de distintas fuentes.
 
-Aqua Microscanner: Muy sencilla de incluir en el pipeline mediante su plugin de Jenkins. Github: [https://github.com/anchore/anchore](https://github.com/anchore/anchore)
+* Aqua Microscanner: Muy sencilla de incluir en el pipeline mediante su plugin de Jenkins.
 
-Twist cli - twistlock: Fue comprada por PaloAlto Networks, no dispone de versión descargable de evaluación.
-
+* Twist cli - twistlock: Fue comprada por PaloAlto Networks, no dispone de versión descargable de evaluación. Compentidor directo de Aqua.
 
 # Desarrollo/Implementación/Arquitectura
 ## Arquitectura de la aplicación
@@ -194,7 +197,12 @@ El framework utilizado para generar el frontal web es Jinja2, es un motor de tem
 Para mitigar esta vulnerabilidad se realizan validaciones basadas en whitelisting en las entradas de usuario. En nuestro caso, el fichero Dockerfile a analizar.
 
 * Validación de dependencias
-En el desarrollo de aplicaciones la mayor parte del código que forma la aplicación lo forman las dependencias externas, en forma de librerias o herramientas externas. Por lo tanto, es imprescindible realizar una validación de herramientas y librerias a través de sus versiones para detectar posibles vulnerabilidades.
+En el desarrollo de aplicaciones la mayor parte del código que forma la aplicación lo forman las dependencias externas, en forma de librerías o herramientas externas. Por lo tanto, es imprescindible realizar una validación de herramientas y librerías a través de sus versiones para detectar posibles vulnerabilidades.
+
+* Generación de una imagen Docker robusta
+El pipeline desarrollado para la generación de la imagen y su posterior despliegue en cloud se realiza generando una imagen Docker. El dockerfile se ha generado cumpliendo los controles y buenas prácticas que efectua la aplicación.
+
+
 
 #### Estrategia de testing
 El desarrollo de la aplicación se ha realizado siguiendo una aproximación mediante TDD, es decir construyendo y guiando el desarrollo con la creación inicial de tests. La aplicación cuenta con los siguientes tipos de tests implementados:
@@ -222,10 +230,13 @@ El código de este pipeline puede consultarse aquí:
 # Conclusiones y trabajo futuro
 A continuación listamos distintas puntos de mejora, funcionalidades que pueden realizarse de cara a evolucionar la aplicación desarrollada.
 
-### Implementación de controles CIS Docker Benchmark
-En la aplicación están implementados un subconjunto de los controles definidos en el documento CIS Docker Benchmark. Para evolucionar la aplicación se podría continuar con el análisis de otros controles descritos en el documento.
+### Implementación de más controles definidos en CIS Docker Benchmark
 
 ### Integración con github mediante OAuth2
+
+### Mejora de la interfaz de usuario
+
+### Integración en pipeline a través de la generación de un plugin para Jenkins.
 
 
 # Bibliografía.
