@@ -92,7 +92,10 @@ A través de dicho API, podemos inspeccionar un contenedor en ejecución y obten
 Para la detección de este control en modo estático, a partir de un Dockerfile, se utiliza un parseo para verificar el uso de la instrucción HEALTHCHECK incluida en dicho Dockerfile.
 
 #### Autocorrección
-
+Para la autocorrección se propone un Dockerfile con las siguientes instrucciones:
+`COPY docker-healthcheck /usr/local/bin/`
+`HEALTHCHECK CMD ["docker-healthcheck"]`
+Como ejemplo de script de docker-healthcheck se propone el siguiente fichero: [https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/blob/master/templates/docker-healthcheck](https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/blob/master/templates/docker-healthcheck)
 
 ### Uso de COPY en lugar de ADD
 #### Descripción
@@ -106,25 +109,23 @@ Aunque ADD y COPY son funcionalmente similares, generalmente COPY debe ser utili
 
 El comando ADD tiene algunas otras características (como la extracción de ficheros locales .tar o la inclusión de ficheros remotos mediante URL. Estos usos son muy específicos y puntuales.
 #### Detección
+La detección de este control es complejo ya que el comando ADD tienes funciones que son lícitas y que no son obvias, consecuentemente se han implementado distintos mecanismos para chequear los usos apropiados de ADD y no proponer cambios o correcciones que no aplican. Se han considerado usos apropiados la autoextracción de fichero tar y la obtención de un fichero de una URL remota.
 
 #### Autocorrección
-While ADD has some features (like local-only tar extraction and remote URL support) that are not immediately obvious. Consequently, the best use for ADD is local tar file auto-extraction into the image, as in ADD rootfs.tar.xz /.
-Care needs to be taken in implementing this control if the application requires functionality that is part of the ADD instruction, for example, if you need to retrieve files from remote URLS. En estos casos es preferible utilizar wget:
-
-`ADD http://example.com/big.tar.xz /usr/src/things/`
-
->>>>>>
-
-`RUN mkdir -p /usr/src/things \`
-    `&& curl -SL http://example.com/big.tar.xz`
+Como corrección se propone el uso de la directiva COPY donde el uso de ADD no sea válido.
 
 ### Verificación que las instrucciones de actualización no están aisladas en el Dockerfile
 #### Descripción
 No se deben utilizar instrucciones de actualizaciones del gestor de paquetes del SO tales como 'apt-get uptdate' o 'yum update' aisladas en una sola línea.
 La razón es que añadiendo instrucciones de actualización en una única línea en el Dockerfile  causará que la capa que genera la actualización en la creación de la imagen sea cacheada. Esto implica, que la siguiente vez que se construya una imagen utilizando la misma instrucción se utilizará la capa previamente cacheada, evitando que posibles actualizaciones sean aplicadas.
 #### Detección
+Esta validación se realiza solamente durante el análisis estático del fichero Dockerfile,
+Se detecta el uso de instrucciones apt-get aisladas dentro del Dockerfile.
+Use only one apt-get instruction. Always combine RUN apt-get update with apt-get '
+                                   'install in the same RUN statement.
 
 #### Autocorrección
+Para la corrección se combinan las instrucciones apt-get existentes en el Dockerfile y se incluyen junto con 'apt-get install' en la misma instrucción.
 
 # Planificación y metodología.
 El desarrollo de la aplicación se ha realizado de una manera incremental e iterativa.
@@ -249,6 +250,7 @@ A continuación listamos distintas puntos de mejora, funcionalidades que pueden 
 * https://owasp.org/www-community/attacks/xss/
 * https://owasp.org/www-community/attacks/Server-Side_Includes_(SSI)_Injection
 * https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
+* https://docs.docker.com/engine/reference/builder/#healthcheck
 
 
 # Anexos
