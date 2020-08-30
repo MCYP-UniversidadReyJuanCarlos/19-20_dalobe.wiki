@@ -7,7 +7,7 @@ El proyecto se plantea como trabajo de fin de master del 'Master en Cibersegurid
  
 En este documento se presentará en detalle el estudio, análisis, arquitectura e implementación de una aplicación realizada desde cero, el objetivo de la aplicación es el de analizar y aplicar buenas prácticas de seguridad sobre contenedores e imágenes Docker.
 
-Para la realización del trabajo se ha tomado como referencia el análisis de CIS Docker Benchmark: [https://www.cisecurity.org/benchmark/docker/](https://www.cisecurity.org/benchmark/docker/), a partir de dicho documento se ha implementado la detección y corrección de un subcojunto de buenas prácticas definidas en dicho documento.
+Para la realización del trabajo se ha tomado como referencia el análisis de CIS Docker Benchmark: [https://www.cisecurity.org/benchmark/docker/](https://www.cisecurity.org/benchmark/docker/), a partir de dicho documento se ha implementado la detección y corrección de un subconjunto de buenas prácticas definidas en dicho documento.
 
 Para realizar esta detección y corrección, la herramienta se podrá ejecutar utilizando un enfoque estático o dinámico. A continuación detallamos en qué consiste cada uno de ellos:
 
