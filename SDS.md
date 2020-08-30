@@ -80,14 +80,15 @@ Para hacer uso de esa instrucción es necesario utilizar la instrucción 'userad
 ### Healthcheck
 #### Descripción
 Se considera una buena práctica de seguridad la inclusión de la instrucción HEALTCHECK en las imagenes con el fin de asegurar que se chequean el estado de los contenedores en ejecución.
-El objetivo de incluir la instrucción HEALTCHECK es la de controlar la disponibilidad de nuestro servicio. Añadiendo esta instrucción en el Dockerfile nos aseguramos que una vez que el contenedor se encuentra en ejecución el demonio de docker chequeará periódicamente el estado de nuestra instancia en ejecución, el demonio de Docker podría terminar contenedores que no estén respondiendo correctamente al mecanismo de healthcheck e instanciar nuevos contenedores.
+El objetivo de incluir la instrucción HEALTHCHECK es la de controlar la disponibilidad de nuestro servicio. Añadiendo esta instrucción en el Dockerfile nos aseguramos que una vez que el contenedor se encuentra en ejecución el demonio de docker chequeará periódicamente el estado de nuestra instancia en ejecución, el demonio de Docker podría matar procesos de contenedores que no estén respondiendo correctamente a este mecanismo de healthcheck.
 
 #### Detección
 
-#### Autocorrección
-Como ejemplo de una correcta implementación del mecanismo de healtcheck en la aplicación creada para este TFM, hemos creado un endpoint para chequear el estado del aplicación, este mecanismo devolverá OK si la aplicación está correctamente desplegada y en ejecución. Para utilizarlo añadimos en nuestro Dockerfile la siguiente instrucción:
 
-HEALTHCHECK --interval=5m --timeout=3s CMD curl -f http://localhost/sds/health || exit 1
+#### Autocorrección
+Como ejemplo de una correcta implementación del mecanismo de healthcheck en la aplicación creada para este TFM, hemos creado un endpoint para chequear el estado del aplicación, este mecanismo devolverá OK si la aplicación está correctamente desplegada y en ejecución. Para utilizarlo añadimos en nuestro Dockerfile la siguiente instrucción:
+
+`HEALTHCHECK --interval=5m --timeout=3s CMD curl -f http://localhost/sds/health || exit 1`
 
 ### Uso de COPY en lugar de ADD
 #### Descripción
@@ -127,7 +128,17 @@ Para gestión de tareas se ha utilizado el tablero proporcionado por github: [ht
 
 
 # Estado del arte
-Existen algunas herramientas de detección de vulnerabilidades pero no se han encontrado herramientas relevantes que implementen o sugieran las correcciones necesarias.
+Existen algunas herramientas de detección de vulnerabilidades que han sido evaluadas durante la ejecución del trabajo, pero no se han encontrado herramientas relevantes que implementen o sugieran las correcciones necesarias en el Dockerfile, que es el objetivo principal del trabajo, a continuación se listan las principales herramientas existentes actualmente relativas a la detección de vulnerabilidades de seguridad en Docker:
+
+Clair: Proyecto opensource escrito en go.
+
+Anchore: Proyecto opensource escrito en python: [https://github.com/anchore/anchore](https://github.com/anchore/anchore)
+
+Dagda:
+
+Aqua Microscanner: Muy sencilla de incluir en el pipeline mediante su plugin de Jenkins. Github: [https://github.com/anchore/anchore](https://github.com/anchore/anchore)
+
+Twist cli - twistlock: Fue comprada por PaloAlto Networks, no dispone de versión descargable de evaluación.
 
 
 # Desarrollo/Implementación/Arquitectura
@@ -150,8 +161,10 @@ La aplicación proporciona una API rest definida mediante la especificación Ope
 
 Esta API proporciona el acceso tanto para el análisis dinámico como el análisis estático de vulnerabilidades.
 
-El Backend de la aplicación está desarrollo con Python, utilizando el framework Flask para la implementación de los endpoints de API y de Front. Dificultad en el parseo de un Dockerfile, generación de estructuras de datos que faciliten el tratamiento y chequeo del uso de las distintas instrucciones utilizadas (COPY, ADD, USERADD, HEALTHCHECK, ...). Se ha realizado un gran esfuerzo para facilitar distintas implementaciones futuras.
-También se ha implementado una aplicación con interfaz de usuario. Para el desarrollo de la aplicación se ha utilizado un motor de templates para Python, jinja2. La aplicación es responsive y se adapta a distintos dispositivos/resoluciones.
+El Backend de la aplicación está desarrollo con Python, utilizando el framework Flask para la implementación de los endpoints de API y de Front. La aplicación cuenta con un motor de parseo de ficheros Dockerfile para la realización del escaneo estático. La función de este motor es obtener una estructura o diccionario que facilite la gestión y análisis posterior por la herramienta. Es decir, a partir del fichero de texto de entrada, el motor generará un diccionario con metainformación de las distintas directivas que existen el fichero Dockerfile. Este motor se desarrolló en la fase inicial o Sprint0, ya que constituye la herramienta principal para realizar una gestión y análisis de la información que contine un Dockerfile. Incluir imagen.
+
+
+La aplicación, además de proporcionar una interfaz a través de API-REST, también cuenta con un frontal con interfaz de usuario. Aunque inicialmente no estaba planificado dentro de las tareas y objetivos del trabajo, se ha implementado un frontal con interfaz de usuario, para el desarrollo de este frontal un motor de templates para Python, jinja2, este motor de templates posibilita la generación de código en lado servidor utilizando templates html. La aplicación de usuario, es responsive y se adapta a distintos dispositivos/resoluciones.
 
 La aplicación se ha diseñado y probado para no ser vulnerable a los ataques más utilizados y listados en OWASP top 10. A continuación enumeramos las medidas implementadas para evitar dichas vulnerabilidades.
 
@@ -202,6 +215,9 @@ En la aplicación están implementados un subconjunto de los controles definidos
 
 # Bibliografía.
 https://www.cisecurity.org/benchmark/docker/
+https://anchore.com/blog/difference-anchore-clair-coreos/
+https://landing.google.com/sre/resources/foundationsandprinciples/srs-book/
+
 
 # Anexos
 ## Cobertura de test unitarios, componentes e integración
