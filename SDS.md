@@ -142,11 +142,13 @@ Twist cli - twistlock: Fue comprada por PaloAlto Networks, no dispone de versió
 
 
 # Desarrollo/Implementación/Arquitectura
+## Arquitectura de la aplicación
+A continuación se muestra un diagrama de la arquitectura de la aplicación:
+![Diagrama de arquitectura](https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/blob/master/resources/SDS_architecture.png)
+
 ## Arquitectura de desarrollo
 
-El desarrollo de la aplicación se ha realizado mediante el lenguaje de programación Python.
-
-![Diagrama de arquitectura](https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/blob/master/resources/SDS_architecture.png)
+El desarrollo de la aplicación se ha realizado mediante el lenguaje de programación Python. El código de la aplicación esta versionado y puede descargarse desde el repositorio de la Universidad Rey Juan Carlos: [https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/blob/master/api/sdsapi_v1.0.0.yaml](https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/blob/master/api/sdsapi_v1.0.0.yaml)
 
 Para la implementación y desarrollo de la aplicación se han utilizado buenas prácticas en el desarrollo de aplicaciones, entre ellas:
 - Desarrollo guiado por Tests (TDD)
