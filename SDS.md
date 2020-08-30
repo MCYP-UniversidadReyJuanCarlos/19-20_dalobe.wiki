@@ -59,14 +59,15 @@ A través de dicho API, podemos inspeccionar un contenedor en ejecución y obten
 
 Para la detección de este control en modo estático, a partir de un Dockerfile, se utiliza un parseo para verificar el uso de la instrucción USER está incluida en dicho Dockerfile.
 
-        `user_instruction = list(filter(lambda x: x['instruction'] == 'USER', instructions))`
-        `if not user_instruction:`
-            `return {'evaluation': 'KO',`
-                    `'code': 'DOCKERFILE_RUNNING_USER',`
-                    `'description': 'It is a good practice to create a user for each container image different from '`
-                                   `'default (root).'`
-                    `}`
-        `return {'evaluation': 'OK'}`
+    def evaluate_dockerfile(instructions):
+        user_instruction = list(filter(lambda x: x['instruction'] == 'USER', instructions))
+        if not user_instruction:
+            return {'evaluation': 'KO',
+                    'code': 'DOCKERFILE_RUNNING_USER',
+                    'description': 'It is a good practice to create a user for each container image different from '
+                                   'default (root).'
+                    }
+        return {'evaluation': 'OK'}
 
 #### Autocorrección
 La autocorrección para esta vulnerabilidad se basa en que el Dockerfile para cada imagen debe contener la siguiente información: USER <username o ID>
