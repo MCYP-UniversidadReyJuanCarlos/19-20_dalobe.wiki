@@ -205,10 +205,19 @@ El desarrollo de la aplicación se ha realizado siguiendo una aproximación medi
 
 ## Arquitectura de despliegue y ejecución
 El despliegue e integración continua se realiza en una plataforma cloud (Heroku). Se han configurado dos acciones o pipelines en github para facilitar una aproximación de integración y despliegue continuo.
-* Pipeline de integración continua. Tests con distintas versiones, referencia al pipeline en el anexo.
+* Pipeline de integración continua. Tests con distintas versiones, referencia al pipeline en el anexo. El código de este pipeline puede consultarse aquí:
+
+[https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/blob/master/.github/workflows/python-app.yml](https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/blob/master/.github/workflows/python-app.yml)
+
 * Pipeline de despliegue continuo. Creación de contenedor Docker y despliegue del contenedor en plataforma Cloud, referencia al pipeline en el anexo.
 La herramienta queda desplegada y accesible en la siguiente url: 
+
 [http://sds-application.herokuapp.com/](http://sds-application.herokuapp.com/)
+
+El código de este pipeline puede consultarse aquí:
+
+[https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/blob/master/.github/workflows/publish-app.yml](https://github.com/MCYP-UniversidadReyJuanCarlos/19-20_dalobe/blob/master/.github/workflows/publish-app.yml)
+
 
 # Conclusiones y trabajo futuro
 A continuación listamos distintas puntos de mejora, funcionalidades que pueden realizarse de cara a evolucionar la aplicación desarrollada.
