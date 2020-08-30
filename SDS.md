@@ -153,7 +153,7 @@ Para la implementación y desarrollo de la aplicación se han utilizado buenas p
 - Uso de git, desarrollo en ramas en integración posterior en rama master.
 - Separación de capas en la aplicación (API, servicio e infraestructura).
 - Desarrollo de un pipeline de integración continua.
-- Desarrollo de un pipeline de despliegue continuo.
+- Desarrollo de un pipeline de despliegue continuo en plataforma cloud.
 - Aplicación de buenas prácticas de seguridad de aplicaciones (validaciones de datos de entrada, validación de dependencias, …)
 
 La aplicación proporciona una API rest definida mediante la especificación OpenAPI, puede consultarse aquí:
